@@ -170,6 +170,8 @@ npm run build:android:debug   # Android debug APK
 
 ## 八、交付物（Release 附件）
 
+> **仓库里不存放任何打包产物**：`.apk` / `.exe` / `.zip` / `.hap` 全部由 `.gitignore` 排除，只作为 **Releases 附件**发布（单文件超过 GitHub 100 MB 限制，也没法进 git）。要安装包请到 [`Releases`](https://github.com/SuYunYue-550W/foliaData/releases) 下载对应版本的附件；下方表格里的文件名都是**附件名**，不是仓库内的路径。
+
 ### v0.7.41（当前版本 · 播放稳定性与更新链路加固）
 
 | 文件 | 体积 | 说明 |
@@ -238,14 +240,15 @@ npm run build:android:debug   # Android debug APK
 | `Folia-Android-0.7.28-android.453.apk` | 20.0 MB | 上游官方 Android 包，debug 签名 |
 | `latest.yml` / `update.json` | — | 该版更新清单 |
 
-### v0.7.25（历史版本）
+### v0.7.25（历史版本 · 仅 Release 附件）
 
-| 文件 | 说明 |
+| 附件 | 说明 |
 |---|---|
 | `Folia-Windows-Setup-20261112-2200.exe` | Windows 安装包，**无代码签名**，SmartScreen 可能提示 |
 | `Folia-Android-20261112-2200.apk` | Android 安装包，**debug 签名** |
 | `Folia-Source-Full-20261112-2200.zip` | 源码包备份（清理前的历史快照） |
 
+> 以上三件均**不在仓库内**，只作为该版本 Release 的附件存在。
 > 安装包仅供自研 / 校内演示使用，未做分发级签名；正式发布请另行签名。
 
 ---
