@@ -2,7 +2,7 @@
 
 全屏沉浸式歌词播放器 **Folia** 的整合增强版。基于 Folia-major。
 
-> **当前版本：`v0.7.41`（播放稳定性与更新链路加固，2026-11-26）。**
+> **当前版本：`v0.7.42`（上游定点同步 · 歌词分词边界修复，2026-12-04）。**
 > 本版把此前全面审查发现的 52 项问题处理完（51 项修复、1 项复核确认不改）：切歌/歌词竞态、Worker 超时兜底、播放缓存串行化、B站分页与收藏夹、风控退避、扫码登录会话寿命、更新清单解析与镜像源校验、CI 门禁。全量单测 13490 用例、全量类型检查均通过。桌面与安卓的「检查更新」均指向本仓库 Releases。
 > 版本记录见 [`CHANGELOG.md`](CHANGELOG.md)，出包与发布步骤见 [`release-manifests/构建与发布.md`](release-manifests/构建与发布.md)。
 
@@ -17,7 +17,7 @@
 | 项 | 内容 |
 |---|---|
 | 基础项目 | Folia（`folia-major`）v0.7.25 的 `folia-sonnet` fork；v0.7.30 起回到健康基线 |
-| 当前版本 | `0.7.41`（`package.json` 的 `version` / `displayVersion`；安卓 `versionCode` `7041000`） |
+| 当前版本 | `0.7.42`（`package.json` 的 `version` / `displayVersion`；安卓 `versionCode` `7042000`） |
 | 定位 | Lyrics Reimagine —— 桌面 + 移动端的在线音乐播放与全屏歌词可视化 |
 | 技术栈 | React 19 + TypeScript 6 + Vite 8；three / React Three Fiber / pixi.js / framer-motion / animejs；桌面 Electron 43，移动 Capacitor 8 |
 | 规模 | 28 个可视化模式 + 6 种背景模式；`src/` 下约 2790 个 TS/TSX 文件 |
@@ -142,7 +142,7 @@ npm run build:android:debug   # Android debug APK
 
 ---
 
-## 七、软件更新机制（现指向本仓库，v0.7.41 继续生效）
+## 七、软件更新机制（现指向本仓库，v0.7.42 继续生效）
 
 | 端 | 机制 | 地址 |
 |---|---|---|
@@ -154,12 +154,12 @@ npm run build:android:debug   # Android debug APK
 
 ```json
 {
-  "version": "0.7.41",
-  "download_url": "https://github.com/SuYunYue-550W/foliaData/releases/download/v0.7.41/Folia-Android-0.7.41.apk",
-  "page_url": "https://github.com/SuYunYue-550W/foliaData/releases/tag/v0.7.41",
+  "version": "0.7.42",
+  "download_url": "https://github.com/SuYunYue-550W/foliaData/releases/download/v0.7.42/Folia-Android-0.7.42.apk",
+  "page_url": "https://github.com/SuYunYue-550W/foliaData/releases/tag/v0.7.42",
   "notes": "更新说明",
-  "published_at": "2026-11-26T14:56:32.446Z",
-  "size": 124079060
+  "published_at": "2026-12-04T17:55:40.891Z",
+  "size": 124049430
 }
 ```
 
@@ -172,13 +172,21 @@ npm run build:android:debug   # Android debug APK
 
 > **仓库里不存放任何打包产物**：`.apk` / `.exe` / `.zip` / `.hap` 全部由 `.gitignore` 排除，只作为 **Releases 附件**发布（单文件超过 GitHub 100 MB 限制，也没法进 git）。要安装包请到 [`Releases`](https://github.com/SuYunYue-550W/foliaData/releases) 下载对应版本的附件；下方表格里的文件名都是**附件名**，不是仓库内的路径。
 
-### v0.7.41（当前版本 · 播放稳定性与更新链路加固）
+### v0.7.42（当前版本 · 上游定点同步）
+
+| 文件 | 体积 | 说明 |
+|---|---:|---|
+| `Folia-Setup-0.7.42.exe` | 326,372,083 B | 本仓库源码编译的 Windows NSIS 安装包，未做代码签名 |
+| `Folia-Android-0.7.42.apk` | 124,049,430 B | 本仓库源码编译的 Android release 包，`Folia Whale Pet` 证书签名，`versionCode` 7042000 |
+| `latest.yml` / `update.json` | — | 桌面与安卓的更新清单，下载地址指向本仓库 Release |
+
+### v0.7.41（历史版本 · 播放稳定性与更新链路加固）
 
 | 文件 | 体积 | 说明 |
 |---|---:|---|
 | `Folia-Setup-0.7.41.exe` | 326,371,303 B | 本仓库源码编译的 Windows NSIS 安装包，未做代码签名 |
 | `Folia-Android-0.7.41.apk` | 124,049,290 B | 本仓库源码编译的 Android release 包，`Folia Whale Pet` 证书签名，`versionCode` 7041000 |
-| `latest.yml` / `update.json` | — | 桌面与安卓的更新清单，下载地址指向本仓库 Release |
+| `latest.yml` / `update.json` | — | 桌面与安卓的更新清单 |
 
 ### v0.7.33（历史版本 · 启动卡住修复与新平台构建版）
 
