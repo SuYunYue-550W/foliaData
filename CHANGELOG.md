@@ -9,6 +9,7 @@
 - **适配说明**：本 fork 0.7.x 没有上游的 `isRadio` / `showsWallForm` / 墙面形态面板组，也没有电台墙，因此直接把开关接到现有 entries 数组；文案只保留 `options.latticeAutoFocusOnSongChange` 一份，三语同步。组件测试新增面板开关回归（含切歌行为断言）。
 
 - 版本号 `0.7.43`，安卓 `versionCode` `7043000`（沿用本 fork 的显式编码，保证相对已发布 v0.7.42 的 7042000 递增，可覆盖安装）。
+- **全平台发布**：Windows EXE、Android APK、HarmonyOS HAP（未签名）、Linux x64/arm64（tar.gz/deb/rpm/AppImage）、macOS x64/arm64（dmg/zip，未签名）共 17 个附件上传至 Release `v0.7.43`；烟雾测试通过，桌面/安卓更新清单指向本版。
 
 ## v0.7.42 · 2026-12-04
 
