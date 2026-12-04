@@ -1,0 +1,144 @@
+name: Build macOS packages
+
+# macOS 包必须在真正的 macOS runner 上构建：MNN 运行时从 pin 住的 commit 用 clang/CMake 编，
+# koffi / wallpaper click guard / Apple Music companion 也是构建期在 macOS 本机生成的。
+# Windows/Linux runner 无法交叉，故用 GitHub 的 macos-latest（arm64）与 macos-13（x64）。
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: '要上传到的 Release tag（留空则用当前分支版本 vX.Y.Z）'
+        required: false
+        type: string
+      arch:
+        description: '构建哪种架构'
+        required: false
+        default: 'both'
+        type: choice
+        options: [both, x64, arm64]
+
+permissions:
+  contents: write
+
+jobs:
+  build-arm64:
+    if: ${{ github.event_name == 'push' || inputs.arch == 'both' || inputs.arch == 'arm64' || inputs.arch == '' }}
+    runs-on: macos-latest
+    timeout-minutes: 150
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: Folia-源码-完整版/package-lock.json
+
+      - name: Install dependencies
+        working-directory: Folia-源码-完整版
+        run: npm ci
+
+      - name: Build web app (Electron target)
+        working-directory: Folia-源码-完整版
+        env:
+          ELECTRON_DEV: 'false'
+          ELECTRON: 'true'
+        run: npm run build
+
+      - name: Package macOS app (arm64, unsigned)
+        working-directory: Folia-源码-完整版
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npx electron-builder --mac --arm64 --publish never
+
+      - name: Resolve release tag
+        id: tag
+        shell: bash
+        run: |
+          version="$(node -p "require('./Folia-源码-完整版/package.json').version")"
+          tag="${{ inputs.tag }}"
+          if [ -z "$tag" ]; then tag="v$version"; fi
+          echo "value=$tag" >> "$GITHUB_OUTPUT"
+          echo "[macOS arm64] Release tag: $tag"
+
+      - name: Upload to Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.tag.outputs.value }}
+        shell: bash
+        run: |
+          shopt -s nullglob
+          files=(Folia-源码-完整版/release/*.dmg Folia-源码-完整版/release/*.zip)
+          if [ ${#files[@]} -eq 0 ]; then echo "没有找到 macOS arm64 安装包" >&2; exit 1; fi
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Folia $TAG" --generate-notes 2>/dev/null || true
+          for file in "${files[@]}"; do
+            echo "上传 $file ($(stat -f%z "$file") B)"
+            gh release upload "$TAG" "$file" --clobber
+          done
+
+  build-x64:
+    if: ${{ github.event_name == 'push' || inputs.arch == 'both' || inputs.arch == 'x64' || inputs.arch == '' }}
+    runs-on: macos-13
+    timeout-minutes: 150
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: Folia-源码-完整版/package-lock.json
+
+      - name: Install dependencies
+        working-directory: Folia-源码-完整版
+        run: npm ci
+
+      - name: Build web app (Electron target)
+        working-directory: Folia-源码-完整版
+        env:
+          ELECTRON_DEV: 'false'
+          ELECTRON: 'true'
+        run: npm run build
+
+      - name: Package macOS app (x64, unsigned)
+        working-directory: Folia-源码-完整版
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npx electron-builder --mac --x64 --publish never
+
+      - name: Resolve release tag
+        id: tag
+        shell: bash
+        run: |
+          version="$(node -p "require('./Folia-源码-完整版/package.json').version")"
+          tag="${{ inputs.tag }}"
+          if [ -z "$tag" ]; then tag="v$version"; fi
+          echo "value=$tag" >> "$GITHUB_OUTPUT"
+          echo "[macOS x64] Release tag: $tag"
+
+      - name: Upload to Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.tag.outputs.value }}
+        shell: bash
+        run: |
+          shopt -s nullglob
+          files=(Folia-源码-完整版/release/*.dmg Folia-源码-完整版/release/*.zip)
+          if [ ${#files[@]} -eq 0 ]; then echo "没有找到 macOS x64 安装包" >&2; exit 1; fi
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Folia $TAG" --generate-notes 2>/dev/null || true
+          for file in "${files[@]}"; do
+            echo "上传 $file ($(stat -f%z "$file") B)"
+            gh release upload "$TAG" "$file" --clobber
+          done
