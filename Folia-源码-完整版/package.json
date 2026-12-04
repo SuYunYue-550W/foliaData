@@ -8,9 +8,9 @@
     "email": "hjm184563@gmail.com"
   },
   "private": true,
-  "version": "0.7.42",
-  "displayVersion": "0.7.42",
-  "androidVersionCode": 7042000,
+  "version": "0.7.43",
+  "displayVersion": "0.7.43",
+  "androidVersionCode": 7043000,
   "license": "AGPL-3.0",
   "type": "module",
   "main": "electron/main.cjs",

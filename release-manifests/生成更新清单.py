@@ -141,7 +141,7 @@ def main():
         'version': args.version,
         'download_url': apk_url,
         'page_url': f'{RELEASES}/tag/{args.tag}',
-        'notes': NOTES.strip(),
+        'notes': notes.strip(),
         'published_at': stamp,
         'size': apk_size,
         # 摘要：原生下载完成后按它比对，挡住下载损坏与清单被替换。
