@@ -141,50 +141,73 @@ const hasInlineContraction = (unit: LyricLayoutUnit) => (
 
 // Maps Intl.Segmenter output back onto parser words.
 // If any segment cannot be aligned exactly, callers fall back to one-word units instead of guessing.
+//
+// 上游 folia-major #1367：unit 只能装完整的计时词，因此当一个分词边界落在某个计时词内部时，
+// 该边界无法对齐。旧实现整行退回逐词单位；现在只把冲突的那一段合到下一个「双方共同边界」，
+// 行内其余部分照常按分词分组。例：
+//   words:    海风吹 | 过 | 远 | 方
+//   segments: 海风 | 吹过 | 远方
+//   units:    海风吹过(words=[海风吹, 过]) | 远方(words=[远, 方])
+// 保留本 fork 原有的空白处理（空白段跳过、空白词独立成段），不引入上游 #990 的空格吸附。
 const mapSegmentsToWords = (segments: WordSegment[], words: Word[]): LyricLayoutUnit[] | null => {
     const units: LyricLayoutUnit[] = [];
     let wordIndex = 0;
+    let segmentIndex = 0;
 
-    for (const segment of segments) {
-        const segmentText = segment.segment;
-        if (!segmentText || WHITESPACE_REGEX.test(segmentText)) {
+    while (segmentIndex < segments.length) {
+        const firstSegment = segments[segmentIndex];
+        const firstText = firstSegment.segment;
+        if (!firstText || WHITESPACE_REGEX.test(firstText)) {
+            segmentIndex += 1;
             continue;
         }
 
         const startWordIndex = wordIndex;
-        let collectedText = '';
+        // 累积本次 span 覆盖的分词文本与计时词文本；两者相等即为共同边界。
+        let segmentText = '';
+        let wordText = '';
+        let isWordLike = false;
 
-        while (wordIndex < words.length && collectedText.length < segmentText.length) {
-            collectedText += words[wordIndex].text;
-            wordIndex += 1;
-
-            if (!segmentText.startsWith(collectedText)) {
-                return null;
+        do {
+            // 空白段本身不推动对齐，但如果它夹在冲突 span 中间（如「吹过 | ， |  」），
+            // 要连同它一起并进本次 span，标点/空格才不会掉队。
+            while (segmentIndex < segments.length && WHITESPACE_REGEX.test(segments[segmentIndex].segment)) {
+                segmentText += segments[segmentIndex].segment;
+                segmentIndex += 1;
             }
-        }
+            if (segmentIndex >= segments.length) break;
+            const segment = segments[segmentIndex];
+            segmentText += segment.segment;
+            isWordLike ||= Boolean(segment.isWordLike);
+            segmentIndex += 1;
+            while (wordIndex < words.length && wordText.length < segmentText.length) {
+                wordText += words[wordIndex].text;
+                wordIndex += 1;
+            }
+        } while (segmentText !== wordText && segmentIndex < segments.length);
 
-        if (collectedText !== segmentText) {
+        if (segmentText !== wordText) {
             return null;
         }
 
-        const segmentWords = words.slice(startWordIndex, wordIndex);
-        const firstWord = segmentWords[0];
-        const lastWord = segmentWords[segmentWords.length - 1];
+        const spanWords = words.slice(startWordIndex, wordIndex);
+        const firstWord = spanWords[0];
+        const lastWord = spanWords[spanWords.length - 1];
         if (!firstWord || !lastWord) {
             return null;
         }
 
-        if (!segment.isWordLike && units.length > 0) {
-            appendWordsToUnit(units[units.length - 1], segmentText, segmentWords);
+        if (!isWordLike && units.length > 0) {
+            appendWordsToUnit(units[units.length - 1], wordText, spanWords);
             continue;
         }
 
         units.push({
-            text: segmentText,
-            words: segmentWords,
+            text: wordText,
+            words: spanWords,
             startTime: firstWord.startTime,
             endTime: lastWord.endTime,
-            isSemantic: Boolean(segment.isWordLike && hasCjkText(segmentText) && segmentWords.length > 1),
+            isSemantic: isWordLike && hasCjkText(wordText) && spanWords.length > 1,
         });
     }
 
