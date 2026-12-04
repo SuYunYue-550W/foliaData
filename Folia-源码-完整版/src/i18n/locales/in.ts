@@ -3094,6 +3094,8 @@ export default {
     "latticePerformanceModeDesc": "Hanya mempertahankan flip, gelombang masuk, dan buka-tutup celah. Mematikan grain, vignette, tint, dan transisi bayangan, menurunkan resolusi sampul, serta mempersempit jangkauan kolase.",
     "latticeVignette": "Vignette tepi",
     "latticeVignetteDesc": "Gelapkan tepi kolase antrean dan dinding pustaka agar poster di tengah lebih menonjol.",
+    "latticeAutoFocusOnSongChange": "Fokus otomatis saat lagu berganti",
+    "latticeAutoFocusOnSongChangeDesc": "Saat lagu berganti, bawa poster yang diputar kembali ke tengah dinding poster. Jika mati, dinding tetap di tempat Anda menjelajah.",
     "latticePosterTint": "Warna fokus poster",
     "latticePosterTintDesc": "Warnai poster nonaktif agar poster yang diputar, difokuskan, atau disorot lebih menonjol.",
     "latticePosterTintCustomColor": "Paksa warna khusus",

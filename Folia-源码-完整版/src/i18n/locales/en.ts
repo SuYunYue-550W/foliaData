@@ -3094,6 +3094,8 @@ export default {
     "latticePerformanceModeDesc": "Keeps only the flip, the entry wave and the seam opening. Turns off grain, vignette, tint and shadow transitions, lowers cover resolution and narrows how far the collage reaches.",
     "latticeVignette": "Edge vignette",
     "latticeVignetteDesc": "Darkens the edges of the queue collage and the library wall so the middle of the wall carries the eye.",
+    "latticeAutoFocusOnSongChange": "Auto-focus on track change",
+    "latticeAutoFocusOnSongChangeDesc": "When the track changes, bring the playing poster back to the center of the poster wall. When off, the wall stays where you are browsing.",
     "latticePosterTint": "Poster focus tint",
     "latticePosterTintDesc": "Colour inactive posters so the playing, focused, or hovered poster stands out.",
     "latticePosterTintCustomColor": "Force a custom colour",

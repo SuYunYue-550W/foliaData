@@ -3095,6 +3095,8 @@ export default {
     "latticePerformanceModeDesc": "只保留翻牌、入场与缝的展开收起，关掉噪点、暗角、叠色与阴影过渡，并降低封面分辨率、收窄拼贴范围。",
     "latticeVignette": "边缘暗角",
     "latticeVignetteDesc": "在队列拼贴与资料库墙四周加一层淡淡的暗角，让视线落在中间的海报上。",
+    "latticeAutoFocusOnSongChange": "切歌时自动聚焦",
+    "latticeAutoFocusOnSongChangeDesc": "切歌时把正在播放的海报拉回海报墙中央。关闭后，浏览到别处时墙不会被切歌拉回去。",
     "latticePosterTint": "海报聚焦叠色",
     "latticePosterTintDesc": "为普通海报添加颜色叠层，突出正在播放、聚焦或悬停的海报。",
     "latticePosterTintCustomColor": "强制使用自定义颜色",

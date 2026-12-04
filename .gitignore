@@ -41,6 +41,8 @@ Thumbs.db
 __pycache__/
 dev-dist/
 preview/
+test-results/
+playwright-report/
 # ── HarmonyOS 构建中间产物 ──
 **/dist_harmony_backup_*/
 harmony/folia/.hvigor/
