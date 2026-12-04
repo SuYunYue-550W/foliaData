@@ -1,15 +1,15 @@
-version: 0.7.42
+version: 0.7.43
 files:
-  - url: Folia-Setup-0.7.42.exe
-    sha512: pYd8KTfPMx5cA1Iesl4BuSOdDhf8o1fOO1K1uKQ3GjUbILMTmTWBkfcL6U7B6CoIdeNjx9FBHpe7YQ5rX43xFg==
-    size: 326372083
-path: Folia-Setup-0.7.42.exe
-sha512: pYd8KTfPMx5cA1Iesl4BuSOdDhf8o1fOO1K1uKQ3GjUbILMTmTWBkfcL6U7B6CoIdeNjx9FBHpe7YQ5rX43xFg==
-releaseDate: '2026-12-04T17:55:40.891Z'
+  - url: Folia-Setup-0.7.43.exe
+    sha512: Y8sRFKgjklz6fXOq9kT9FdbGg1u7pdHRwKQuRkXj0mbh5TH3l0iIthrBVR9rDVu4JmyNPZ6dZ4NRAt4DwvuCEA==
+    size: 326372005
+path: Folia-Setup-0.7.43.exe
+sha512: Y8sRFKgjklz6fXOq9kT9FdbGg1u7pdHRwKQuRkXj0mbh5TH3l0iIthrBVR9rDVu4JmyNPZ6dZ4NRAt4DwvuCEA==
+releaseDate: '2026-12-04T20:31:43.115Z'
 releaseNotes: |
-  ## v0.7.42 · 上游定点同步（歌词分词边界修复）
+  ## v0.7.43 · 上游定点同步（Lattice 切歌自动聚焦开关）
   
-  - **歌词分词边界（#1367）**：从上游主仓库 v0.8.2 之后的修复提交移植。分词边界切开计时词时，不再整行退回逐词单位，只把冲突的那一段合并到下一个「分词与计时词共同边界」，其余部分照常按分词分组。适配本 fork 的空白处理；858 个歌词测试全过。
-  - **上游状态核对**：主仓库已到 v0.8.2（另有 limo/cielo 滚动通道），安卓分支仓库 `whycfawa/folia-android` 已到 v0.8.2-android.522。完整迁移经两个方向的实测不可行（1851 / 770 个类型错误，架构级重构），决定继续以 0.7.x 为基线、只做定点移植。详见仓库根目录 `上游状态与同步决策-2026-12-04.md`。
+  - **Lattice 切歌自动聚焦开关**：从上游主仓库 v0.8.2 之后的提交 `6e18304` + `ceca875` 移植。Lattice 墙面工具面板与「设置 → 播放 → 视图」各新增一个「切歌时自动聚焦」开关，与命令面板的「Lattice 自动聚焦」共用同一个 `autoFocusOnSongChange` 状态。适配本 fork 0.7.x 的实现（无 `isRadio` / `showsWallForm` 墙面形态面板组、无电台墙），三语文案同步。组件测试新增面板开关回归。
+  - 沿用本 fork 的显式安卓版本码 `7043000`（相对 v0.7.42 的 7042000 递增，可覆盖安装）。
   
   版本记录见 CHANGELOG.md，上游核对数据见 `上游状态与同步决策-2026-12-04.md`。

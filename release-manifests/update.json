@@ -1,19 +1,19 @@
 {
-  "version": "0.7.42",
-  "download_url": "https://github.com/SuYunYue-550W/foliaData/releases/download/v0.7.42/Folia-Android-0.7.42.apk",
-  "page_url": "https://github.com/SuYunYue-550W/foliaData/releases/tag/v0.7.42",
-  "notes": "## v0.7.40 · B站融入首页 + 修复覆盖安装\n\n- **B站重设计（重点）**：B站以前是整个项目里唯一特殊的平台 —— 除 provider 外还自带播放面板页签、独立内容面板、独立状态层和独占画面层，跟「歌单 / 电台 / 专辑」那一套首页页签互不相通，看起来就像跟播放器不是一家的。现在 B站成为**首页的一级页签**，点进去是一个全屏页面：顶部有返回键和原生页签条，中间是推荐 / 热门 / 动画 / 影视 / 直播 / 收藏 / 历史七个模块，下面是视频网格。播放仍保持嵌入在歌词背后的画面层，声音由主引擎出。播放面板里的那个 B站入口现在只是跳转按钮，不再是一个关不干净的内容区；原来那个只会切回封面页签、名不副实的「关闭」按钮已删除。Esc 可以返回。\n- **Windows 覆盖安装修复**：双击新 EXE 覆盖安装一直报「Folia 无法关闭」/「uninstallFailed: 2」。根因是自定义进程清理只杀 Folia 主进程、只等 400ms，把 electron-builder 自带的轮询重试整个替换掉了，而 Apple Music companion / ffmpeg 这些后台程序仍锁着 app.asar。现在按「可执行文件位于安装目录下」杀所有相关进程并轮询确认退出；全新安装默认装到 D://Folia（已有安装保持原路径，确保覆盖仍可用）。\n- 三语 i18n 与界面门禁全过。B站页签与页面结构已在本机 dev server 真机截图确认。\n\n逐项记录见仓库 CHANGELOG.md 与 release-manifests/构建与发布.md 第 12 节。",
-  "published_at": "2026-12-04T17:55:40.891Z",
-  "size": 124049430,
-  "sha512": "jgTJI05eILJ1+Sv67sWfT6Y6h8dvtqrTbIRfg6U+CDohsr8N2LT6Nl5ty44pApc6USKekr2BRMBdqQUUNyDJQg==",
-  "sha512_hex": "8e04c9234e5e20b275f92bfaeec59f4fa63a87c76fb6aad36c845f83a53e083a21b2bf0dd8b4fa365e6dcb8e2902973a51229e92bd8144c05da905143720c942",
+  "version": "0.7.43",
+  "download_url": "https://github.com/SuYunYue-550W/foliaData/releases/download/v0.7.43/Folia-Android-0.7.43.apk",
+  "page_url": "https://github.com/SuYunYue-550W/foliaData/releases/tag/v0.7.43",
+  "notes": "## v0.7.43 · 上游定点同步（Lattice 切歌自动聚焦开关）\n\n- **Lattice 切歌自动聚焦开关**：从上游主仓库 v0.8.2 之后的提交 `6e18304` + `ceca875` 移植。Lattice 墙面工具面板与「设置 → 播放 → 视图」各新增一个「切歌时自动聚焦」开关，与命令面板的「Lattice 自动聚焦」共用同一个 `autoFocusOnSongChange` 状态。适配本 fork 0.7.x 的实现（无 `isRadio` / `showsWallForm` 墙面形态面板组、无电台墙），三语文案同步。组件测试新增面板开关回归。\n- 沿用本 fork 的显式安卓版本码 `7043000`（相对 v0.7.42 的 7042000 递增，可覆盖安装）。\n\n版本记录见 CHANGELOG.md，上游核对数据见 `上游状态与同步决策-2026-12-04.md`。",
+  "published_at": "2026-12-04T20:31:43.115Z",
+  "size": 124051158,
+  "sha512": "nIYkTZCqCV1+kggnPa9rIO2NwUxBt/mwqrynNJXqK+dozwgPCivqO008+qGLHiaN6Lb/KHmowhdqm38NrKzX6g==",
+  "sha512_hex": "9c86244d90aa095d7e9208273daf6b20ed8dc14c41b7f9b0aabca73495ea2be768cf080f0a2bea3b4d3cfaa18b1e268de8b6ff2879a8c2176a9b7f0dacacd7ea",
   "assets": [
     {
-      "name": "Folia-Android-0.7.42.apk",
-      "browser_download_url": "https://github.com/SuYunYue-550W/foliaData/releases/download/v0.7.42/Folia-Android-0.7.42.apk",
-      "size": 124049430,
-      "sha512": "jgTJI05eILJ1+Sv67sWfT6Y6h8dvtqrTbIRfg6U+CDohsr8N2LT6Nl5ty44pApc6USKekr2BRMBdqQUUNyDJQg==",
-      "sha512_hex": "8e04c9234e5e20b275f92bfaeec59f4fa63a87c76fb6aad36c845f83a53e083a21b2bf0dd8b4fa365e6dcb8e2902973a51229e92bd8144c05da905143720c942"
+      "name": "Folia-Android-0.7.43.apk",
+      "browser_download_url": "https://github.com/SuYunYue-550W/foliaData/releases/download/v0.7.43/Folia-Android-0.7.43.apk",
+      "size": 124051158,
+      "sha512": "nIYkTZCqCV1+kggnPa9rIO2NwUxBt/mwqrynNJXqK+dozwgPCivqO008+qGLHiaN6Lb/KHmowhdqm38NrKzX6g==",
+      "sha512_hex": "9c86244d90aa095d7e9208273daf6b20ed8dc14c41b7f9b0aabca73495ea2be768cf080f0a2bea3b4d3cfaa18b1e268de8b6ff2879a8c2176a9b7f0dacacd7ea"
     }
   ]
 }

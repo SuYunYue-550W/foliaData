@@ -14,9 +14,11 @@
 node_modules/
 dist/
 dist_backup*/
+dist_failed_*/
 dist-android/
 release/
 release-v*/
+release_v*_archived_*/
 logs/
 *.log
 android/.gradle/
