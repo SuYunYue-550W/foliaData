@@ -179,7 +179,7 @@ npm run build:android:debug   # Android debug APK
 | `Folia-Setup-0.7.43.exe` | 326,372,005 B | 本仓库源码编译的 Windows NSIS 安装包，未做代码签名 |
 | `Folia-Android-0.7.43.apk` | 124,051,158 B | 本仓库源码编译的 Android release 包，`Folia Whale Pet` 证书签名，`versionCode` 7043000 |
 | `Folia-Harmony-0.7.43-unsigned.hap` | 77,965,677 B | 鸿蒙 NEXT ArkWeb 壳 HAP，**未签名**（真机需华为开发者证书签名） |
-| `folia-major-0.7.43-linux-{x64,arm64}.{tar.gz,deb,rpm,AppImage}` | 见附件 | Linux 原生包（云端 `build-linux.yml` 双架构构建） |
+| `folia-major-0.7.43-linux-*.{tar.gz,deb,rpm,AppImage}` | 见附件 | Linux 原生包（云端 `build-linux.yml` 双架构构建；文件名含 `x64`/`amd64`/`arm64`/`aarch64`） |
 | `Folia-0.7.43-{arm64,x64}.{dmg,zip}` | 见附件 | macOS 包（云端 `build-macos.yml` 双架构构建，未签名） |
 | `latest.yml` / `update.json` | — | 桌面与安卓的更新清单，下载地址指向本仓库 Release |
 
