@@ -54,26 +54,28 @@ export function parseVersion(version: string): ParsedVersion | null {
 }
 
 // 与 android/app/build.gradle 同一套算法：patch 和 build 超过 99 会被截断。
-export function versionCodeOf(version: string): number {
-    const parsed = parseVersion(version);
-    if (!parsed) return 0;
+function versionCodeOfParsed(parsed: ParsedVersion): number {
     return parsed.major * 1000000
         + parsed.minor * 100000
         + Math.min(parsed.patch, 99) * 100
         + Math.min(parsed.build, 99);
 }
 
+export function versionCodeOf(version: string): number {
+    const parsed = parseVersion(version);
+    return parsed ? versionCodeOfParsed(parsed) : 0;
+}
+
 /**
- * 本仓库正式版的安卓 versionCode 约定：703 + patch + 00。
+ * 本仓库正式版的安卓 versionCode 约定：`versionCodeOf(版本) × 10`。
  *
- * 由来：v0.7.31 / v0.7.32 / v0.7.33 实际发出去的码是 7031100 / 7031200 / 7031300，
- * 即「7 03 1 1 00」这样的五段十进制，patch 每涨一档码就涨 100。这样只要 patch 递增，
- * 覆盖安装一定被 Android 认成升级。
+ * 由来：v0.7.31–v0.7.40 用「703 + patch + 00」（7031100 / … / 7032000）；
+ * v0.7.41 起改为推导码 ×10（0.7.41 → 7041000，0.7.43 → 7043000），
+ * 与测试版的「正式码 × 10 + 1..999」共用同一档位，也给测试包留出余量。
+ * 两种写法都随 patch 递增，覆盖安装不会被判为降级。
  */
 export function releaseCodeOf(parsed: ParsedVersion): number {
-    // 7031 + patch-30 + 00：patch=31 → 7031100，patch=32 → 7031200，patch=34 → 7031400。
-    // 基线取 7031000（0.7.30 那个 7030100 是更早的特例，之后一律按这一档递增）。
-    return 7031000 + (Math.min(parsed.patch, 99) - 30) * 100;
+    return versionCodeOfParsed(parsed) * 10;
 }
 
 /** 显式写下的码是否符合上面的约定（只认整数，且逐位相等）。 */
@@ -200,6 +202,25 @@ export function checkVersionPolicy(root: string = repoRoot): string[] {
         const lock = readJson('package-lock.json');
         const lockVersion = lock.packages?.['']?.version ?? lock.version;
         if (lockVersion !== pkg.version) failures.push(`package-lock.json 的版本是 ${lockVersion}，与 package.json 的 ${pkg.version} 不一致（跑一次 npm install）`);
+    }
+
+    // 4. 鸿蒙壳工程：HAP 的版本号来自 AppScope/app.json5，必须与主线一致。
+    // 发版时只改 package.json、忘了改这里，打出来的 HAP 会停在旧版本；versionCode 变小还会被系统当成降级。
+    const harmonyApp = path.join(root, '..', 'harmony', 'folia', 'AppScope', 'app.json5');
+    if (fs.existsSync(harmonyApp)) {
+        const harmonyText = fs.readFileSync(harmonyApp, 'utf8');
+        const harmonyVersion = /"versionName"\s*:\s*"([^"]+)"/.exec(harmonyText)?.[1];
+        const harmonyCode = Number(/"versionCode"\s*:\s*(\d+)/.exec(harmonyText)?.[1]);
+        const wantVersion = typeof pkg.displayVersion === 'string' && pkg.displayVersion.trim()
+            ? String(pkg.displayVersion).trim()
+            : String(pkg.version).trim();
+        const wantCode = Number.isInteger(pkg.androidVersionCode) ? pkg.androidVersionCode : versionCodeOf(pkg.version);
+        if (harmonyVersion !== wantVersion) {
+            failures.push(`harmony/folia/AppScope/app.json5 的 versionName 是 ${harmonyVersion ?? '缺失'}，与 package.json 的 ${wantVersion} 不一致`);
+        }
+        if (harmonyCode !== wantCode) {
+            failures.push(`harmony/folia/AppScope/app.json5 的 versionCode 是 ${Number.isFinite(harmonyCode) ? harmonyCode : '缺失'}，与安卓的 ${wantCode} 不一致`);
+        }
     }
 
     return failures;

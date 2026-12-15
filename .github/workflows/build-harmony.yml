@@ -135,6 +135,7 @@ jobs:
           HAP_PATH: ${{ inputs.hap_path }}
         run: |
           shopt -s nullglob
+          mkdir -p harmony-out
           if [ -f "$HAP_PATH" ]; then
             cp "$HAP_PATH" harmony-out/
           fi

@@ -35,7 +35,7 @@ React 前端 (dist)  ── registerPlugin() ──▶  capacitor-harmony-bridge
 
 | 路径 | 作用 |
 |---|---|
-| `AppScope/app.json5` | 应用标识 `top.izuna.foliamajor.harmony`、版本 0.7.32 / 7031200 |
+| `AppScope/app.json5` | 应用标识 `top.izuna.foliamajor.harmony`；`versionName` / `versionCode` 必须与 `Folia-源码-完整版/package.json` 的版本号、安卓 `androidVersionCode` 一致（`npm run check:versions` 校验） |
 | `build-profile.json5` | HarmonyOS SDK 5.0.0(12)，手机/平板 |
 | `entry/src/main/ets/pages/Index.ets` | ArkWeb 容器，加载 `rawfile/dist/index.html` |
 | `entry/src/main/ets/bridge/FoliaHarmonyBridge.ets` | 插件桥：已实现 / unsupported / unimplemented 三级 |
