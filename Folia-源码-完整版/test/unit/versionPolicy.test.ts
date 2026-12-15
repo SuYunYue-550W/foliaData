@@ -44,10 +44,11 @@ describe('版本号约束', () => {
 });
 
 describe('正式版的安卓 versionCode 编码约定', () => {
-    it('按 703 + patch + 00 推导', () => {
-        expect(releaseCodeOf({ major: 0, minor: 7, patch: 31, build: 0 })).toBe(7031100);
-        expect(releaseCodeOf({ major: 0, minor: 7, patch: 32, build: 0 })).toBe(7031200);
-        expect(releaseCodeOf({ major: 0, minor: 7, patch: 34, build: 0 })).toBe(7031400);
+    it('按推导码 ×10 生成（v0.7.41 起的写法）', () => {
+        expect(releaseCodeOf({ major: 0, minor: 7, patch: 31, build: 0 })).toBe(7031000);
+        expect(releaseCodeOf({ major: 0, minor: 7, patch: 32, build: 0 })).toBe(7032000);
+        expect(releaseCodeOf({ major: 0, minor: 7, patch: 34, build: 0 })).toBe(7034000);
+        expect(releaseCodeOf({ major: 0, minor: 7, patch: 43, build: 0 })).toBe(7043000);
     });
 
     it('patch 递增时码必然递增（覆盖安装不会被判为降级）', () => {
@@ -55,10 +56,10 @@ describe('正式版的安卓 versionCode 编码约定', () => {
         for (let i = 1; i < codes.length; i += 1) expect(codes[i]).toBeGreaterThan(codes[i - 1]);
     });
 
-    it('不合约定的码会被认出来 —— 7030400 比上一版 7031200 还小，装机会报 -25', () => {
+    it('不合约定的码会被认出来 —— 7030400 比上一版 7032000 还小，装机会报 -25', () => {
         const parsed = { major: 0, minor: 7, patch: 34, build: 0 };
         expect(matchesReleaseCodeScheme(7030400, parsed)).toBe(false);
-        expect(matchesReleaseCodeScheme(7031400, parsed)).toBe(true);
+        expect(matchesReleaseCodeScheme(7034000, parsed)).toBe(true);
     });
 });
 
