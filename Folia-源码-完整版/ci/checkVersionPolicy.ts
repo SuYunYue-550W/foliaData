@@ -175,8 +175,8 @@ export function checkVersionPolicy(root: string = repoRoot): string[] {
         // [fork-release] 本仓库自行发布 Release，安卓 versionCode 显式钉在 package.json 里。
         // 上游的「正式版由版本号推导」规则直接用在这里会出问题：v0.7.30 按 7030100 发版，
         // 改回推导值 703000 会让下一次覆盖安装被 Android 判为降级（INSTALL_FAILED_VERSION_DOWNGRADE）。
-        // 因此正式版也允许显式 code，只要求它不小于推导值；displayVersion 允许写成与 version 相同
-        // 的显式展示名，其它值仍按测试版规则拒绝。
+        // 因此正式版也允许显式 code，但它必须正好等于「推导码 ×10」（见 releaseCodeOf）；
+        // displayVersion 允许写成与 version 相同的显式展示名，其它值仍按测试版规则拒绝。
         if (pkg.displayVersion !== undefined && String(pkg.displayVersion).trim() !== String(pkg.version).trim()) {
             failures.push('displayVersion 只给测试版用（写成 A.B.C.devN）；正式版不要写，或写成与 version 相同');
         }
@@ -186,14 +186,13 @@ export function checkVersionPolicy(root: string = repoRoot): string[] {
             if (!Number.isInteger(pkg.androidVersionCode)) {
                 failures.push('androidVersionCode 必须是整数');
             } else if (pkg.androidVersionCode < base) {
-                failures.push(`androidVersionCode ${pkg.androidVersionCode} 小于正式码 ${base}，覆盖安装会被判为降级`);
+                failures.push(`androidVersionCode ${pkg.androidVersionCode} 小于推导码 ${base}（正式版约定是推导码 ×10 = ${base * 10}），覆盖安装会被判为降级`);
             } else if (releaseParsed && !matchesReleaseCodeScheme(pkg.androidVersionCode, releaseParsed)) {
-                // 只跟推导值比是不够的：推导值 703400 比正式版实际用的 7030400 小，
-                // 于是「比推导值大」的 7030400 能溜过门禁，而它比上一版 7031200 还小 ——
+                // 只跟推导值比是不够的：正式版约定是「推导码 ×10」，比推导值大的码不一定合约定。
+                // 例如 0.7.43 的推导码是 704300，写成 7030400 虽然比它大，却比上一版 7042000 还小 ——
                 // 装到手机上直接被 Android 判为降级（INSTALL_FAILED_VERSION_DOWNGRADE, -25）。
-                // 本仓库的正式版约定是 703 + patch + 00（7031100 / 7031200 / 7031300 …），
-                // 照这个约定写，patch 递增时码必然递增。
-                failures.push(`androidVersionCode ${pkg.androidVersionCode} 不符合本仓库的正式版编码约定（703 + patch + 00，应为 ${releaseCodeOf(releaseParsed)}）；写成别的值会让覆盖安装被判为降级`);
+                // 按约定写成推导码 ×10（0.7.43 → 7043000），patch 递增时码必然递增。
+                failures.push(`androidVersionCode ${pkg.androidVersionCode} 不符合本仓库的正式版编码约定（推导码 ×10，应为 ${releaseCodeOf(releaseParsed)}）；写成别的值会让覆盖安装被判为降级`);
             }
         }
         failures.push(...versionNumberIssues(pkg.version));

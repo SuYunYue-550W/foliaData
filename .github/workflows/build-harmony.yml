@@ -53,6 +53,13 @@ jobs:
         with:
           node-version: '22'
 
+      # 版本门禁：HAP 的 versionName / versionCode 来自 harmony/folia/AppScope/app.json5。
+      # 发版时只改 package.json、忘了改这里，打出来的 HAP 会停在旧版本；versionCode 变小还会被系统当成降级。
+      # 只读仓库里的 package.json / .nvmrc / workflow 文件，不需要装依赖。
+      - name: Check version policy
+        working-directory: Folia-源码-完整版
+        run: npm run check:versions
+
       - name: Check Command Line Tools
         run: |
           set -euo pipefail
