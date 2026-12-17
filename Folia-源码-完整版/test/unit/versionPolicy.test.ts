@@ -56,7 +56,7 @@ describe('正式版的安卓 versionCode 编码约定', () => {
         for (let i = 1; i < codes.length; i += 1) expect(codes[i]).toBeGreaterThan(codes[i - 1]);
     });
 
-    it('不合约定的码会被认出来 —— 7030400 比上一版 7032000 还小，装机会报 -25', () => {
+    it('不合约定的码会被认出来 —— 7030400 比上一版 7033000 还小，装机会报 -25', () => {
         const parsed = { major: 0, minor: 7, patch: 34, build: 0 };
         expect(matchesReleaseCodeScheme(7030400, parsed)).toBe(false);
         expect(matchesReleaseCodeScheme(7034000, parsed)).toBe(true);
